@@ -55,11 +55,17 @@ export async function initDb(): Promise<Pool> {
 
   const connectionString = await getDbConnectionString();
 
+  // Bật SSL khi chạy trên AWS (không dùng local dev)
+  const sslConfig = process.env.DATABASE_URL
+    ? undefined
+    : { rejectUnauthorized: false }; // RDS dùng self-signed cert
+
   pool = new Pool({
     connectionString,
-    max: 10,                // Tối đa 10 connections
+    max: 10,
     idleTimeoutMillis: 30000,
     connectionTimeoutMillis: 5000,
+    ssl: sslConfig,
   });
 
   pool.on('error', (err) => {

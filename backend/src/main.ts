@@ -22,19 +22,20 @@ const PORT = process.env.PORT || 4000;
 app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:3000', credentials: true }));
 app.use(express.json());
 
-app.use('/auth', authRoutes);
-app.use('/dictionary', dictionaryRoutes);
-app.use('/words', dictionaryRoutes);
-app.use('/user-words', userWordsRoutes);
-app.use('/folders', foldersRoutes);
-app.use('/import-csv', importCsvRoutes);
-app.use('/import-words', importWordsRoutes);
-app.use('/topics', topicsRoutes);
-app.use('/quiz', quizRoutes);
-app.use('/review', reviewRoutes);
-app.use('/dashboard', dashboardRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/dictionary', dictionaryRoutes);
+app.use('/api/words', dictionaryRoutes);
+app.use('/api/user-words', userWordsRoutes);
+app.use('/api/folders', foldersRoutes);
+app.use('/api/import-csv', importCsvRoutes);
+app.use('/api/import-words', importWordsRoutes);
+app.use('/api/topics', topicsRoutes);
+app.use('/api/quiz', quizRoutes);
+app.use('/api/review', reviewRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
 app.get('/health', (_, res) => res.json({ status: 'ok' }));
+app.get('/api/health', (_, res) => res.json({ status: 'ok' }));
 
 // Khởi động server sau khi DB đã sẵn sàng
 async function bootstrap() {
